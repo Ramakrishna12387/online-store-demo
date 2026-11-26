@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaivinai · Handcrafted Living</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#240818;--fg:#fff1f7;--card:rgba(255,235,245,.09);--mut:#e0b3c9;--ac:#ff4d9d;--line:rgba(255,235,245,.16);
+--serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:70px;background:var(--bg)}
+body{background:transparent;color:var(--fg);font-family:var(--sans);overflow-x:hidden;padding-bottom:96px}
+a{color:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:var(--bg)}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;backdrop-filter:blur(14px);background:rgba(36,8,24,.5);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.04em;text-decoration:none}.logo b{color:var(--ac)}
+.hr{display:flex;gap:8px;align-items:center}
+.cart,.burger{font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;border:1.5px solid var(--fg);background:none;color:var(--fg);text-decoration:none;font-family:var(--sans)}
+.cart.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.25);background:var(--ac);border-color:var(--ac)}}
+.menu{position:fixed;inset:0;z-index:15;background:rgba(36,8,24,.96);backdrop-filter:blur(16px);display:none;flex-direction:column;justify-content:center;padding:30px}
+.menu.open{display:flex}
+.menu a{font-family:var(--serif);font-size:38px;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line);animation:rise .5s both}
+.menu a:nth-child(2){animation-delay:.05s}.menu a:nth-child(3){animation-delay:.1s}.menu a:nth-child(4){animation-delay:.15s}.menu a:nth-child(5){animation-delay:.2s}.menu a:nth-child(6){animation-delay:.25s}
+.menu .x{position:absolute;top:18px;right:20px}
+.page{display:none}.page.on{display:block;animation:pg .55s ease-out}
+@keyframes pg{from{opacity:0;transform:translateY(24px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.hero{padding:64px 22px 48px;min-height:72vh;display:flex;flex-direction:column;justify-content:center}
+.hero small,.eyebrow{letter-spacing:.24em;font-size:11px;color:var(--mut)}
+.hero h1,.ph h1{font-family:var(--serif);line-height:1.04;margin:14px 0 16px;animation:rise 1s both}
+.hero h1{font-size:clamp(42px,12vw,88px)}.hero h1 em{color:var(--ac);font-style:italic}
+.hero p{max-width:34ch;line-height:1.6;color:var(--mut);margin-bottom:26px}
+.ph{padding:44px 22px 10px}.ph h1{font-size:clamp(34px,9vw,60px)}.ph p{color:var(--mut);line-height:1.6;max-width:44ch}
+.btn{position:relative;overflow:hidden;display:inline-block;border:0;cursor:pointer;font:600 15px var(--sans);padding:15px 28px;border-radius:99px;background:var(--fg);color:#2d0c20;text-decoration:none;transition:transform .15s}
+.btn.pri{background:var(--ac);color:#fff}
+.btn:active,.card:active,.offer:active,.g:active{transform:scale(.96)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,77,157,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+h2{font-family:var(--serif);font-size:28px;padding:40px 22px 12px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:0 20px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:12px 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px}
+.card,.offer,.box{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px}
+.card{padding:8px;transition:transform .2s;opacity:0;animation:rise .7s forwards}
+.pic{aspect-ratio:4/5;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:56px;background:#4a1535;transition:transform .2s}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-family:var(--serif);font-size:15px;margin:10px 4px 2px}.card small{margin:0 4px;color:var(--mut);font-size:12px}
+.pr{display:flex;justify-content:space-between;align-items:center;margin:6px 4px 2px;font-weight:600;font-size:14px}
+.add{position:relative;overflow:hidden;width:36px;height:36px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:20px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+.strip{display:grid;gap:12px;padding:0 14px}
+.box{padding:20px;line-height:1.55}.box b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}.box span{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}
+.stats div{text-align:center;padding:18px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:26px;color:var(--ac)}.stats small{font-size:11px;color:var(--mut)}
+.quote{margin:0 14px;padding:26px 22px;border-radius:22px;background:linear-gradient(140deg,rgba(255,77,157,.28),rgba(255,235,245,.07));border:1px solid var(--line);font-family:var(--serif);font-size:19px;line-height:1.5}
+.quote small{display:block;margin-top:12px;font:13px var(--sans);color:var(--mut)}
+.text{padding:0 22px;color:var(--mut);line-height:1.75}.text p+p{margin-top:12px}
+.mas{columns:2;gap:10px;padding:12px 14px}
+.g{break-inside:avoid;margin-bottom:10px;border-radius:16px;overflow:hidden;display:grid;place-items:center;font-size:54px;cursor:pointer;transition:transform .2s;background:#4a1535}
+.g img{width:100%;display:block}
+.offers{display:grid;gap:14px;padding:12px 14px}
+.offer{padding:22px;position:relative;overflow:hidden}
+.offer h3{font-family:var(--serif);font-size:24px}.offer p{color:var(--mut);margin:6px 0 14px;line-height:1.5;font-size:14px}
+.offer .tag{position:absolute;top:16px;right:16px;font-size:12px;font-weight:600;background:var(--ac);padding:5px 12px;border-radius:99px}
+.code{display:inline-block;border:1.5px dashed var(--ac);padding:10px 16px;border-radius:12px;font-weight:600;letter-spacing:.1em;cursor:pointer}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:14px;margin-bottom:10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--fg);font:16px var(--sans)}
+textarea{min-height:110px;resize:vertical}select option{background:#2d0c20}
+.form{padding:0 14px 10px}
+.info{display:grid;gap:10px;padding:10px 14px}
+.map{margin:10px 14px 0;height:170px;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);background:repeating-linear-gradient(45deg,rgba(255,235,245,.05) 0 12px,rgba(255,235,245,.1) 12px 24px)}
+.bl{padding:0 14px}
+.bi{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px}
+.bi div{flex:1;font-size:14px}.bi small{color:var(--mut)}
+.bi .th{width:52px;height:52px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#4a1535}.bi img{width:100%;height:100%;object-fit:cover}
+.tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:22px;padding:16px 22px}
+footer{margin-top:44px;padding:30px 22px 18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.8}
+footer .cp{text-align:center;font-size:12px;padding-top:14px}footer a{margin-right:14px;text-decoration:none}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;display:flex;gap:4px;padding:7px;border-radius:99px;background:rgba(60,14,40,.75);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+nav a{text-decoration:none;font-size:12.5px;font-weight:600;padding:10px 14px;border-radius:99px;transition:.2s}
+nav a.on{background:var(--ac)}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(20,4,12,.92);display:none;place-items:center;padding:20px;text-align:center}
+.lb.open{display:grid}.lb img{max-width:100%;max-height:78vh;border-radius:16px}.lb .e{font-size:140px}.lb p{margin-top:12px;font-family:var(--serif);font-size:20px}
+#fab{display:none;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9;width:54px;height:54px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,77,157,.5)}
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}.sheet.open{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#2d0c20;border-radius:26px 26px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:up .35s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+.panel h3{font-family:var(--serif);font-size:24px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;color:var(--fg);font-size:28px;cursor:pointer}
+.drop{display:grid;place-items:center;text-align:center;min-height:190px;border:2px dashed var(--line);border-radius:18px;margin-bottom:12px;cursor:pointer;overflow:hidden;color:var(--mut)}
+.drop img{width:100%;max-height:260px;object-fit:cover}.drop b{display:block;font-size:34px;margin-bottom:6px}
+.msg{font-size:13px;color:var(--mut);min-height:18px;margin:4px 0 10px}
+.list{margin-top:22px;display:grid;gap:10px}
+.li{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px}
+.li img{width:52px;height:52px;border-radius:10px;object-fit:cover}.li div{flex:1;font-size:14px}.li small{color:var(--mut)}
+.del{background:none;border:1px solid var(--line);color:#ff9bc2;border-radius:10px;padding:8px 12px;font-size:13px}
+.dot{position:fixed;width:44px;height:44px;margin:-22px;border-radius:50%;border:2px solid var(--ac);pointer-events:none;z-index:99;animation:dt .55s ease-out forwards}
+@keyframes dt{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.strip,.offers{grid-template-columns:repeat(3,1fr)}.mas{columns:4}.panel{left:50%;right:auto;width:520px;transform:translateX(-50%);animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.card{opacity:1}}
+:root{--bg:#0b0a08;--fg:#f5efe3;--card:rgba(245,232,205,.055);--mut:#b9ab92;--ac:#c9a45c;--line:rgba(245,232,205,.15)}
+#fx{background:#0b0a08}
+.ann{background:var(--ac);color:#14110c;text-align:center;font-size:12px;font-weight:600;letter-spacing:.08em;padding:8px 12px}
+header{flex-wrap:wrap;background:rgba(11,10,8,.74)}
+.logo{font-size:17px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.cart,.burger{padding:8px 11px}
+#lg{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sq{order:3;flex:1 1 100%;margin:0!important;padding:11px 14px!important;border-radius:2px!important;font-size:14px!important}
+.sq::placeholder{color:var(--mut)}
+.menu{background:rgba(11,10,8,.97)}
+.hero h1,.ph h1{font-weight:500}
+.btn,.chip,.cart,.burger,nav,nav a,.code,.offer .tag,.add{border-radius:2px!important}
+.btn.pri,.chip.on,nav a.on,#fab,.add,.offer .tag{color:#14110c!important}
+.card,.box,.offer,.stats div,.quote,.map,.pic,.g{border-radius:4px!important}
+.pic,.g,.bi .th{background:#1d1a14}
+nav{background:rgba(20,17,12,.88)}
+.lb{background:rgba(8,7,5,.94)}
+.panel{background:#16130e}select option{background:#16130e}
+.quote{background:linear-gradient(140deg,rgba(201,164,92,.18),rgba(245,232,205,.04))}
+.del{color:#e0b678}
+#fab{box-shadow:0 8px 24px rgba(201,164,92,.35)}
+.btn:active,.card:active,.offer:active,.g:active{transform:none}
+.pic{transform:none!important}
+.rip,.dot{display:none!important}
+.cts{display:flex;gap:18px;overflow-x:auto;padding:6px 20px 0;scrollbar-width:none}
+.ct{flex:0 0 auto;text-align:center;cursor:pointer}
+.ct span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;border:1px solid var(--ac);font-size:30px;background:var(--card);margin:0 auto 8px}
+.ct small{font-size:12px;color:var(--mut);letter-spacing:.06em}
+.lg{margin:16px 14px;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:grid}
+.lgl{background:linear-gradient(160deg,#c9a45c,#8a6a2c);color:#14110c;padding:30px 26px}
+.lgl h1{font-family:var(--serif);font-size:34px;font-weight:500;margin-bottom:10px}
+.lgl p{line-height:1.6;font-size:15px}.lgi{font-size:70px;margin-top:20px}
+.lgr{padding:26px 22px;background:var(--card);backdrop-filter:blur(10px)}
+.tc{display:block;color:var(--mut);font-size:12px;line-height:1.6;margin-top:8px}
+@media(min-width:760px){.lg{grid-template-columns:2fr 3fr;max-width:860px;margin:30px auto}}
+.ct span{width:78px;height:78px;overflow:hidden}.ct span img{width:100%;height:100%;object-fit:cover;display:block}
+#call{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9;width:54px;height:54px;border-radius:50%;background:#1d1a14;border:1px solid var(--ac);display:grid;place-items:center;font-size:22px;text-decoration:none}
+.crow{display:flex;align-items:center;gap:12px;margin-bottom:10px}.crow .th{width:52px;height:52px;border-radius:50%;overflow:hidden;background:#1d1a14;display:grid;place-items:center}.crow img{width:100%;height:100%;object-fit:cover}.crow div{flex:1;font-size:14px}
+.adm{display:block;text-align:center;margin-top:10px;font-size:12px;color:var(--mut);cursor:pointer;text-decoration:underline}
+.panel h4{font-family:var(--serif);font-size:18px;margin:22px 0 10px}
+input[type=password]{width:100%;padding:14px;margin-bottom:10px;border-radius:2px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--fg);font:16px var(--sans)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div class="grain"></div>
+<div class="ann">Free shipping above ₹1,999 · Use code FESTIVE20</div>
+<header><a class="logo" href="#home">Kai<b>vinai</b></a><div class="hr"><a class="cart" id="lg" href="#login">Login</a><a class="cart" id="cart" href="#bag">Bag · 0</a><button class="burger" id="burger" aria-label="Menu">☰</button></div><input type="text" id="q" class="sq" placeholder="Search for kurtas, sarees, decor…"></header>
+<div class="menu" id="menu"><button class="x" id="mx">×</button><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#offers">Offers</a><a href="#contact">Contact</a></div>
+
+<main>
+<section class="page" id="p-home">
+<div class="hero"><small>HANDCRAFTED IN INDIA</small><h1>Woven by hand,<br>made for <em>home.</em></h1><p>Handloom textiles, natural dyes and artisan crafts, straight from the weavers.</p><div><a class="btn pri" href="#shop">Shop now</a></div></div>
+<div class="cts" id="cts"></div>
+<h2>Featured</h2><div class="grid" id="feat"></div>
+<h2>Why Kaivinai</h2>
+<div class="strip"><div class="box"><b>Direct from artisans</b><span>Fair prices for weavers, honest prices for you.</span></div><div class="box"><b>Natural dyes</b><span>Skin-friendly colours, no harsh chemicals.</span></div><div class="box"><b>Free shipping</b><span>On orders above ₹1,999 across India.</span></div></div>
+<h2>Loved by customers</h2>
+<div class="quote">“The kurta feels so soft and the print is beautiful. You can feel the craft in every stitch.”<small>— Priya, Chennai</small></div>
+</section>
+
+<section class="page" id="p-shop">
+<div class="ph"><span class="eyebrow">SHOP</span><h1>The collection</h1><p>Tap a category to filter.</p></div>
+<div class="chips" id="chips"></div><div class="grid" id="grid"></div>
+</section>
+
+<section class="page" id="p-about">
+<div class="ph"><span class="eyebrow">ABOUT</span><h1>Our story</h1></div>
+<div class="text"><p>Kaivinai began with a simple idea: bring honest, long-lasting handmade goods from village weavers and craft families to your home.</p><p>Every thread supports a livelihood and keeps a tradition alive. We work directly with artisans, pay fairly and use natural dyes wherever possible.</p></div>
+<h2>In numbers</h2>
+<div class="stats"><div><b>120+</b><small>Artisans</small></div><div><b>15</b><small>Villages</small></div><div><b>100%</b><small>Natural dyes</small></div></div>
+<h2>Our values</h2>
+<div class="strip"><div class="box"><b>Craft first</b><span>Slow, careful, made by hand.</span></div><div class="box"><b>Fair work</b><span>Transparent pricing with every artisan.</span></div><div class="box"><b>Sustainable</b><span>Natural fibres, low-waste packaging.</span></div></div>
+</section>
+
+<section class="page" id="p-gallery">
+<div class="ph"><span class="eyebrow">GALLERY</span><h1>Crafted moments</h1><p>Tap any photo to view it larger.</p></div>
+<div class="mas" id="mas"></div>
+</section>
+
+<section class="page" id="p-offers">
+<div class="ph"><span class="eyebrow">OFFERS</span><h1>Current offers</h1><p>Tap a code to copy it.</p></div>
+<div class="offers">
+<div class="offer"><span class="tag">20% OFF</span><h3>Festive Sale</h3><p>Flat 20% off on sarees and kurtas this season.</p><span class="code" data-c="FESTIVE20">FESTIVE20</span></div>
+<div class="offer"><span class="tag">NEW</span><h3>First order</h3><p>Get ₹200 off on your first order above ₹1,499.</p><span class="code" data-c="WELCOME200">WELCOME200</span></div>
+<div class="offer"><span class="tag">BULK</span><h3>Bulk and gifting</h3><p>Special rates for 10+ pieces. Great for weddings and events.</p><a class="btn pri" href="#contact">Enquire now</a></div>
+</div>
+</section>
+
+<section class="page" id="p-contact">
+<div class="ph"><span class="eyebrow">CONTACT</span><h1>Get in touch</h1><p>Send us a message and we will reply on WhatsApp.</p></div>
+<div class="form"><input type="text" id="cn" placeholder="Your name"><input type="tel" id="cp" placeholder="Phone number"><textarea id="cm" placeholder="Your message"></textarea><button class="btn pri" id="cs" style="width:100%">Send on WhatsApp</button><a class="btn" href="tel:+910000000000" style="width:100%;text-align:center;margin-top:10px">📞 Call now</a></div>
+<div class="info"><div class="box"><b>Visit us</b><span>12, Handloom Street, Your City, India 000000</span></div><div class="box"><b>Call or email</b><span>+91 00000 00000<br>hello@kaivinai.in</span></div><div class="box"><b>Hours</b><span>Mon–Sat, 10 AM to 8 PM</span></div></div>
+<div class="map">📍 Map location</div>
+</section>
+
+<section class="page" id="p-bag">
+<div class="ph"><span class="eyebrow">YOUR BAG</span><h1>Shopping bag</h1></div>
+<div class="bl" id="bl"></div><div class="tot" id="tot"></div>
+<div style="padding:0 14px"><button class="btn pri" id="ord" style="width:100%">Order on WhatsApp</button></div>
+</section>
+<section class="page" id="p-login"><div class="lg">
+<div class="lgl"><h1>Login</h1><p>Get access to your orders, wishlist and personalised recommendations.</p><div class="lgi">👑</div></div>
+<div class="lgr">
+<div id="lo"><div id="s1"><input type="text" id="lnm" placeholder="Your name"><input type="tel" id="lph" placeholder="Enter mobile number" maxlength="10" inputmode="numeric"><button class="btn pri" id="rq" style="width:100%">Request OTP</button></div>
+<div id="s2" style="display:none"><input type="text" id="otp" placeholder="Enter 4-digit OTP" maxlength="4" inputmode="numeric"><button class="btn pri" id="vf" style="width:100%">Verify and login</button></div>
+<div class="msg" id="lm"></div><small class="tc">By continuing, you agree to our Terms of Use and Privacy Policy.</small></div>
+<div id="li2" style="display:none"><div class="box" style="margin-bottom:14px"><b id="un"></b><span id="up"></span></div><a class="btn pri" href="#shop" style="margin-right:8px">Continue shopping</a><button class="btn" id="lo2">Logout</button></div>
+</div></div></section>
+</main>
+
+<footer><div class="logo">Kai<b>vinai</b></div>
+<div><a href="#shop">Shop</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#offers">Offers</a><a href="#contact">Contact</a></div>
+hello@kaivinai.in · +91 00000 00000
+<div class="cp">© 2026 Kaivinai. All rights reserved.</div><span class="adm" id="adm">Admin login</span></footer>
+
+<nav id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<button id="fab" aria-label="Admin panel">＋</button>
+<a id="call" href="tel:+910000000000" aria-label="Call us">📞</a>
+<div class="lb" id="lb"></div>
+<div class="sheet" id="asheet"><div class="panel"><h3><span id="at">Admin login</span><button class="x" id="aclose">×</button></h3><input type="text" id="au" placeholder="Username" autocomplete="username"><input type="password" id="ap" placeholder="Password" autocomplete="current-password"><div class="msg" id="am"></div><button class="btn pri" id="ago" style="width:100%">Login</button></div></div>
+
+<div class="sheet" id="sheet"><div class="panel">
+<h3>Admin panel <button class="x" id="close">×</button></h3>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="drop" id="drop"><div><b>📷</b>Tap to add photo<br><small>Camera or gallery</small></div></div>
+<input type="text" id="name" placeholder="Product name"><input type="text" id="price" placeholder="Price (e.g. ₹1,499)">
+<select id="cat"><option>Kurtas</option><option>Sarees</option><option>Home Linen</option><option>Decor</option></select>
+<div class="msg" id="msg"></div><button class="btn pri" id="save" style="width:100%">Add to store</button><h4>Category photos</h4><div id="crows"></div><input type="file" id="cfile" accept="image/*" hidden><h4>Your products</h4><div class="list" id="list"></div>
+</div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},qs='',user=null,catImgs={},isAdmin=false,canAdmin=false,CATS=["All","Kurtas","Sarees","Home Linen","Decor"],cur="All",items=[],db=null,assets=null,blob=null,bag=[];
+var SAMPLE=[{name:"Indigo Block-Print Kurta",price:"₹1,899",cat:"Kurtas",e:"👘"},{name:"Handloom Cotton Saree",price:"₹2,799",cat:"Sarees",e:"🥻"},{name:"Ikat Bed Linen Set",price:"₹2,299",cat:"Home Linen",e:"🛏️"},{name:"Terracotta Vase",price:"₹749",cat:"Decor",e:"🏺"},{name:"Mulmul Kurta",price:"₹1,599",cat:"Kurtas",e:"👘"},{name:"Kanchi Silk Saree",price:"₹5,499",cat:"Sarees",e:"🥻"},{name:"Cotton Cushion Set",price:"₹899",cat:"Home Linen",e:"🛋️"},{name:"Brass Lamp",price:"₹1,299",cat:"Decor",e:"🪔"}];
+function src(){return items.length?items:SAMPLE}
+function num(s){return parseInt(String(s).replace(/[^0-9]/g,''))||0}
+function card(p,i){var d=document.createElement('div');d.className='card';d.style.animationDelay=(i*70)+'ms';
+var pic=document.createElement('div');pic.className='pic';
+if(p.img){var im=new Image();im.src=p.img;im.alt=p.name;im.loading='lazy';pic.appendChild(im)}else pic.textContent=p.e||'🧵';
+var h=document.createElement('h3');h.textContent=p.name;var s=document.createElement('small');s.textContent=p.cat;
+var pr=document.createElement('div');pr.className='pr';var sp=document.createElement('span');sp.textContent=p.price;var a=document.createElement('button');a.className='add';a.textContent='+';a.setAttribute('aria-label','Add to bag');
+a.onclick=function(){bag.push({name:p.name,price:p.price,img:p.img,e:p.e});var c=$('cart');c.textContent='Bag · '+bag.length;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');if(navigator.vibrate)navigator.vibrate(15);renderBag()};
+pr.append(sp,a);d.append(pic,h,s,pr);
+d.addEventListener('touchmove',function(e){var r=d.getBoundingClientRect(),t=e.touches[0];pic.style.transform='perspective(600px) rotateY('+((t.clientX-r.left)/r.width-.5)*12+'deg) rotateX('+(-((t.clientY-r.top)/r.height-.5))*12+'deg)'},{passive:true});
+d.addEventListener('touchend',function(){pic.style.transform=''});return d}
+function renderAll(){
+var ct=$('cts');ct.innerHTML='';[["Kurtas","👘"],["Sarees","🥻"],["Home Linen","🛏️"],["Decor","🏺"]].forEach(function(k){var a=document.createElement('div');a.className='ct';a.innerHTML='<span></span><small></small>';if(catImgs[k[0]]){var ci=new Image();ci.src=catImgs[k[0]];ci.alt=k[0];a.firstChild.appendChild(ci)}else a.firstChild.textContent=k[1];a.lastChild.textContent=k[0];a.onclick=function(){cur=k[0];qs='';location.hash='#shop';renderAll()};ct.appendChild(a)});
+var f=$('feat');f.innerHTML='';src().slice(0,4).forEach(function(p,i){f.appendChild(card(p,i))});
+var c=$('chips');c.innerHTML='';CATS.forEach(function(k){var b=document.createElement('div');b.className='chip'+(k===cur?' on':'');b.textContent=k;b.onclick=function(){cur=k;renderAll()};c.appendChild(b)});
+var g=$('grid');g.innerHTML='';var l=src().filter(function(p){return (cur==="All"||p.cat===cur)&&(!qs||(p.name+' '+p.cat).toLowerCase().indexOf(qs)>-1)});
+if(!l.length)g.innerHTML='<div class="empty">No items in this category yet.</div>';l.forEach(function(p,i){g.appendChild(card(p,i))});
+var m=$('mas');m.innerHTML='';src().forEach(function(p,i){var d=document.createElement('div');d.className='g';d.style.minHeight=(i%3?150:210)+'px';
+if(p.img){var im=new Image();im.src=p.img;im.alt=p.name;im.loading='lazy';d.appendChild(im)}else d.textContent=p.e||'🧵';d.onclick=function(){openLb(p)};m.appendChild(d)});
+adminList();catRows()}
+function openLb(p){var l=$('lb');l.innerHTML='';if(p.img){var im=new Image();im.src=p.img;l.appendChild(im)}else{var e=document.createElement('div');e.className='e';e.textContent=p.e||'🧵';l.appendChild(e)}
+var t=document.createElement('p');t.textContent=p.name+' · '+p.price;l.appendChild(t);l.classList.add('open')}
+$('lb').onclick=function(){this.classList.remove('open')};
+function renderBag(){var l=$('bl');l.innerHTML='';var t=0;
+if(!bag.length)l.innerHTML='<div class="empty">Your bag is empty. <a href="#shop" style="color:var(--ac)">Go shopping</a></div>';
+bag.forEach(function(p,i){t+=num(p.price);var r=document.createElement('div');r.className='box bi';var th=document.createElement('div');th.className='th';
+if(p.img){var im=new Image();im.src=p.img;th.appendChild(im)}else th.textContent=p.e||'🧵';
+var d=document.createElement('div');var n=document.createElement('div');n.textContent=p.name;var s=document.createElement('small');s.textContent=p.price;d.append(n,s);
+var b=document.createElement('button');b.className='del';b.textContent='Remove';b.onclick=function(){bag.splice(i,1);$('cart').textContent='Bag · '+bag.length;renderBag()};r.append(th,d,b);l.appendChild(r)});
+$('tot').innerHTML='<span>Total</span><span>₹'+t.toLocaleString('en-IN')+'</span>'}
+function wa(text){return 'https://wa.me/910000000000?text='+encodeURIComponent(text)}
+$('ord').onclick=function(){if(!bag.length){location.hash='#shop';return}if(!user){location.hash='#login';return}var t=bag.reduce(function(a,p){return a+num(p.price)},0);
+window.open(wa('Hi Kaivinai, I want to order:\n'+bag.map(function(p){return '- '+p.name+' ('+p.price+')'}).join('\n')+'\nTotal: ₹'+t),'_blank')};
+$('cs').onclick=function(){window.open(wa('Hi, I am '+($('cn').value||'a customer')+' ('+($('cp').value||'-')+'). '+$('cm').value),'_blank')};
+document.querySelectorAll('.code').forEach(function(c){c.onclick=function(){var v=c.dataset.c;try{navigator.clipboard.writeText(v)}catch(e){}c.textContent='Copied ✓';setTimeout(function(){c.textContent=v},1400)}});
+/* search + login (demo) */
+$('q').onkeydown=function(e){if(e.key==='Enter'){qs=this.value.trim().toLowerCase();cur='All';location.hash='#shop';renderAll();this.blur()}};
+$('q').oninput=function(){if(!this.value){qs='';renderAll()}};
+try{user=JSON.parse(localStorage.getItem('kv_user')||'null')}catch(e){}
+function paintUser(){$('lg').textContent=user?(user.name.split(' ')[0]||'Account'):'Login';$('lo').style.display=user?'none':'block';$('li2').style.display=user?'block':'none';if(user){$('un').textContent=user.name||'Member';$('up').textContent='+91 '+user.phone}}
+$('rq').onclick=function(){var ph=$('lph').value.replace(/\D/g,'');if(ph.length!==10){$('lm').textContent='Enter a valid 10-digit mobile number.';return}$('s1').style.display='none';$('s2').style.display='block';$('lm').textContent='OTP sent to +91 '+ph+' (demo OTP: 1234)'};
+$('vf').onclick=function(){if($('otp').value!=='1234'){$('lm').textContent='Incorrect OTP. Demo OTP is 1234.';return}user={name:$('lnm').value.trim(),phone:$('lph').value.replace(/\D/g,'')};try{localStorage.setItem('kv_user',JSON.stringify(user))}catch(e){}paintUser();location.hash='#home'};
+$('lo2').onclick=function(){user=null;try{localStorage.removeItem('kv_user')}catch(e){}paintUser();$('s1').style.display='block';$('s2').style.display='none';$('lm').textContent='';$('otp').value=''};
+paintUser();
+/* routing */
+var R=['home','shop','about','gallery','offers','contact','bag','login'];
+function route(){var h=(location.hash||'#home').slice(1);if(R.indexOf(h)<0)h='home';
+R.forEach(function(r){$('p-'+r).classList.toggle('on',r===h)});
+document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+$('menu').classList.remove('open');scrollTo(0,0)}
+addEventListener('hashchange',route);$('burger').onclick=function(){$('menu').classList.add('open')};$('mx').onclick=function(){$('menu').classList.remove('open')};
+renderAll();renderBag();route();
+/* data + admin */
+function adminList(){var l=$('list');l.innerHTML='';items.forEach(function(p){var r=document.createElement('div');r.className='li';
+var im=new Image();im.src=p.img;var d=document.createElement('div');var n=document.createElement('div');n.textContent=p.name;var s=document.createElement('small');s.textContent=p.cat+' · '+p.price;d.append(n,s);
+var b=document.createElement('button');b.className='del';b.textContent='Delete';b.onclick=function(){if(confirm('Delete this item?'))db.collection('products').doc(p.id).delete().catch(function(){$('msg').textContent='Delete failed.'})};
+r.append(im,d,b);l.appendChild(r)})}
+(async function(){try{db=await claude.use('db');assets=await claude.use('assets');var u=await claude.use('user');var ad=u?await u.canEdit():false;
+if(db)db.collection('products').orderBy('ts','desc').onSnapshot(function(s){items=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});renderAll()},function(){});
+canAdmin=!!(ad&&assets&&db);if(db)db.collection('cats').onSnapshot(function(s){catImgs={};s.docs.forEach(function(d){var x=d.data();catImgs[x.name]=x.img});renderAll()},function(){})}catch(e){}})();
+function hx(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+var cfg=null,setup=false,ctarget=null;
+$('adm').onclick=async function(){if(!canAdmin){alert('Admin works when the page owner or an invited editor opens this page while signed in to Claude.');return}
+if(isAdmin){$('sheet').classList.add('open');adminList();return}
+try{var s=await db.doc('config/admin').get();cfg=s.exists?s.data():null}catch(e){cfg=null}
+setup=!cfg;$('at').textContent=setup?'Create admin login':'Admin login';$('ago').textContent=setup?'Save and login':'Login';$('am').textContent=setup?'First time: choose a username and password (min 6 characters).':'';$('asheet').classList.add('open')};
+$('aclose').onclick=function(){$('asheet').classList.remove('open')};
+$('ago').onclick=async function(){var u=$('au').value.trim().toLowerCase(),p=$('ap').value;if(!u||p.length<6){$('am').textContent='Enter a username and a password of 6+ characters.';return}
+var salt=setup?String(Date.now())+Math.random():cfg.s,h=await hx(salt+'|'+u+'|'+p);
+if(setup){try{await db.doc('config/admin').set({u:u,s:salt,h:h})}catch(e){$('am').textContent='Could not save. Try again.';return}}else if(cfg.u!==u||cfg.h!==h){$('am').textContent='Wrong username or password.';return}
+isAdmin=true;$('asheet').classList.remove('open');$('ap').value='';$('fab').style.display='block';$('sheet').classList.add('open');adminList()};
+function catRows(){var c=$('crows');if(!c)return;c.innerHTML='';['Kurtas','Sarees','Home Linen','Decor'].forEach(function(k){var r=document.createElement('div');r.className='crow';var th=document.createElement('div');th.className='th';if(catImgs[k]){var im=new Image();im.src=catImgs[k];th.appendChild(im)}else th.textContent='📷';var d=document.createElement('div');d.textContent=k;var b=document.createElement('button');b.className='del';b.textContent=catImgs[k]?'Change':'Set photo';b.onclick=function(){ctarget=k;$('cfile').click()};r.append(th,d,b);c.appendChild(r)})}
+$('cfile').onchange=function(){var f=this.files[0],k=ctarget;if(!f||!k)return;var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+c.toBlob(async function(b){$('msg').textContent='Uploading '+k+' photo…';try{var r=await assets.upload(b);await db.collection('cats').doc(k.replace(/\s/g,'-')).set({name:k,img:r.url,aid:r.id});$('msg').textContent=k+' photo updated ✓'}catch(e){$('msg').textContent='Upload failed. Try again.'}},'image/jpeg',.85)};im.src=URL.createObjectURL(f);this.value=''};
+$('fab').onclick=function(){$('sheet').classList.add('open');adminList()};$('close').onclick=function(){$('sheet').classList.remove('open')};
+$('drop').onclick=function(){$('file').click()};
+$('file').onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();
+im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+c.toBlob(function(b){blob=b;$('drop').innerHTML='';var p=new Image();p.src=URL.createObjectURL(b);$('drop').appendChild(p)},'image/jpeg',.85)};im.src=URL.createObjectURL(f)};
+$('save').onclick=async function(){var n=$('name').value.trim(),m=$('msg');if(!blob){m.textContent='Please add a photo first.';return}if(!n){m.textContent='Enter the product name.';return}
+$('save').disabled=true;m.textContent='Uploading…';
+try{var r=await assets.upload(blob);await db.collection('products').doc('p'+Date.now()).set({name:n,price:$('price').value.trim()||'₹0',cat:$('cat').value,img:r.url,aid:r.id,ts:Date.now()});
+m.textContent='Added ✓';blob=null;$('name').value='';$('price').value='';$('drop').innerHTML='<div><b>📷</b>Tap to add photo<br><small>Camera or gallery</small></div>';$('file').value=''}catch(e){m.textContent='Upload failed. Try again.'}
+$('save').disabled=false};
+/* touch fx */
+document.addEventListener('pointerdown',function(e){return;var d=document.createElement('div');d.className='dot';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},600);
+var b=e.target.closest('.btn,.add');if(b){var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';var z=Math.max(r.width,r.height);s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(e.clientX-r.left-z/2)+'px;top:'+(e.clientY-r.top-z/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},600)}});
+/* pink liquid background */
+(function(){var c=$('fx'),x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),mx=.5,my=.5,px=.5,py=.5;
+var B=[["201,164,92",.9],["150,110,50",.9],["230,205,150",.6],["90,70,40",1],["180,140,70",.7]].map(function(a,i){return{c:a[0],a:a[1],r:.38+Math.random()*.2,s:.12+Math.random()*.12,o:i*1.3}});
+function rs(){W=c.width=innerWidth*D;H=c.height=innerHeight*D}rs();addEventListener('resize',rs);
+function mv(e){var t=e.touches?e.touches[0]:e;mx=t.clientX/innerWidth;my=t.clientY/innerHeight}
+
+function draw(t){t*=.001;px+=(mx-px)*.06;py+=(my-py)*.06;x.globalCompositeOperation='source-over';x.fillStyle='#0b0a08';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+B.forEach(function(b){var cx=(.5+Math.cos(t*b.s+b.o)*.38+(px-.5)*.25)*W,cy=(.5+Math.sin(t*b.s*1.3+b.o*2)*.38+(py-.5)*.25)*H,r=b.r*Math.max(W,H),g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+g.addColorStop(0,'rgba('+b.c+','+b.a*.26+')');g.addColorStop(1,'rgba('+b.c+',0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
+var r=.3*Math.max(W,H),g=x.createRadialGradient(px*W,py*H,0,px*W,py*H,r);g.addColorStop(0,'rgba(201,164,92,0)');g.addColorStop(1,'rgba(201,164,92,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+requestAnimationFrame(draw)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(0);else requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
